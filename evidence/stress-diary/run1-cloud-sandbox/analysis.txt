@@ -1,0 +1,42 @@
+== idle  (2026-12-13 10:16:30 to 10:21:47)
+  readings: 63
+  cpu %          mean   2.67   p95   8.00   max   9.00
+  load/core      mean   0.07   p95   0.23   max   0.27
+  mem %          mean   2.52   p95   3.00   max   4.00
+  disk free %    mean  86.00   p95  86.00   max  86.00
+== cpu  (2026-12-13 10:21:48 to 10:23:48)
+  readings: 24
+  cpu %          mean  96.83   p95 100.00   max 100.00
+  load/core      mean   0.60   p95   0.90   max   0.92
+  mem %          mean   2.54   p95   3.00   max   3.00
+  disk free %    mean  86.00   p95  86.00   max  86.00
+== cpu-last-90s  (2026-12-13 10:22:18 to 10:23:48)
+  readings: 18
+  cpu %          mean  99.61   p95 100.00   max 100.00
+  load/core      mean   0.73   p95   0.91   max   0.92
+  mem %          mean   2.50   p95   3.00   max   3.00
+  disk free %    mean  86.00   p95  86.00   max  86.00
+== rest  (2026-12-13 10:23:49 to 10:25:47)
+  readings: 23
+  cpu %          mean   3.96   p95   9.00   max  29.00
+  load/core      mean   0.42   p95   0.71   max   0.84
+  mem %          mean   2.48   p95   3.00   max   3.00
+  disk free %    mean  86.00   p95  86.00   max  86.00
+== disk  (2026-12-13 10:25:48 to 10:26:48)
+  readings: 13
+  cpu %          mean   2.77   p95   8.00   max   8.00
+  load/core      mean   0.17   p95   0.23   max   0.24
+  mem %          mean   2.54   p95   3.00   max   4.00
+  disk free %    mean  85.15   p95  86.00   max  86.00
+== memory  (2026-12-13 10:26:48 to 10:27:52)
+  readings: 13
+  cpu %          mean   4.31   p95   7.00   max  28.00
+  load/core      mean   0.11   p95   0.15   max   0.17
+  mem %          mean  49.08   p95  53.00   max  53.00
+  disk free %    mean  86.00   p95  86.00   max  86.00
+== after  (2026-12-13 10:27:53 to 10:29:55)
+  readings: 25
+  cpu %          mean   3.04   p95   8.00   max   9.00
+  load/core      mean   0.07   p95   0.12   max   0.14
+  mem %          mean   3.24   p95   4.00   max   4.00
+  disk free %    mean  86.00   p95  86.00   max  86.00

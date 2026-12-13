@@ -1,0 +1,47 @@
+2026-12-13 10:15:52|WARN|feverish|the pet has a fever: 8 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:15:57|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:17:58|WARN|feverish|the pet has a fever: 8 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:18:03|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:18:13|WARN|feverish|the pet has a fever: 8 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:18:18|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:18:28|WARN|feverish|the pet has a fever: 5 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:18:33|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:20:19|WARN|feverish|the pet has a fever: 8 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:20:24|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:20:34|WARN|feverish|the pet has a fever: 8 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:20:39|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:20:49|ALERT|guard:ports|new listening port tcp:37759
+2026-12-13 10:20:49|WARN|feverish|the pet has a fever: 8 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:20:54|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:21:04|ALERT|guard:ports|new listening port tcp:39539
+2026-12-13 10:21:19|ALERT|guard:ports|new listening port tcp:43899
+2026-12-13 10:21:34|ALERT|guard:ports|new listening port tcp:41931
+2026-12-13 10:21:49|ALERT|guard:ports|new listening port tcp:38719
+2026-12-13 10:21:55|WARN|tired|the pet is tired: CPU 100% (limit 70%), load per core 0.09 (limit 1.5)
+2026-12-13 10:22:20|WARN|worried|the brain predicts trouble in the next 30 minutes
+2026-12-13 10:22:25|WARN|feverish|the pet has a fever: 7 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:22:30|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:23:47|WARN|feverish|the pet has a fever: 8 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:23:52|WARN|tired|back to normal: tired is over
+2026-12-13 10:23:52|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:24:02|WARN|feverish|the pet has a fever: 8 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:24:07|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:24:17|WARN|feverish|the pet has a fever: 8 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:24:22|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:25:50|ALERT|guard:ports|new listening port tcp:32933
+2026-12-13 10:26:05|ALERT|guard:ports|new listening port tcp:39875
+2026-12-13 10:26:20|ALERT|guard:ports|new listening port tcp:42897
+2026-12-13 10:26:23|WARN|feverish|the pet has a fever: 8 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:26:28|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:26:35|ALERT|guard:ports|new listening port tcp:34545
+2026-12-13 10:26:38|WARN|feverish|the pet has a fever: 8 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:26:43|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:26:50|ALERT|guard:ports|new listening port tcp:43933
+2026-12-13 10:26:51|ALERT|guard:procs|unknown process 'python3' (pid 14326) uses 97.9% CPU
+2026-12-13 10:27:18|WARN|worried|back to normal: worried is over
+2026-12-13 10:28:44|WARN|feverish|the pet has a fever: 8 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:28:49|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:28:59|WARN|feverish|the pet has a fever: 8 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:29:04|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:29:14|WARN|feverish|the pet has a fever: 5 zombie processes (limit 3, no temperature sensor)
+2026-12-13 10:29:19|WARN|feverish|back to normal: feverish is over
