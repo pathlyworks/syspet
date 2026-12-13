@@ -1,0 +1,15 @@
+- 2026-12-13 10:33:17 stack up with the new thresholds; idle for 6 minutes, no screenshots
+- 2026-12-13 10:39:31 screenshot 01-idle-6min-expect-sleeping.png, mood in current.json: sleeping
+- 2026-12-13 10:39:31 CPU: 4 x yes for 90 s
+- 2026-12-13 10:40:36 screenshot 02-cpu-60s-expect-tired.png, mood in current.json: tired
+- 2026-12-13 10:41:06 CPU: killed yes
+- 2026-12-13 10:43:10 screenshot 03-cool-down-2min.png, mood in current.json: worried
+- 2026-12-13 10:43:10 zombie: 'bash -c "sleep 1 & exec sleep 45"' leaves 1 zombie for ~45 s
+- 2026-12-13 10:43:38 screenshot 04-zombie-25s-expect-feverish.png, mood in current.json: feverish
+- 2026-12-13 10:44:03 zombie gone
+- 2026-12-13 10:44:03 port: python3 -m http.server 9999 (listens on 0.0.0.0) for 30 s
+- 2026-12-13 10:44:29 screenshot 05-new-port-expect-scared.png, mood in current.json: scared
+- 2026-12-13 10:44:48 screenshot 06-report.png, mood in current.json: scared
+- 2026-12-13 10:44:51 screenshot 07-faces.png, mood in current.json: scared
+- 2026-12-13 10:44:52 hungry rule check (collector script alone, DISK_HUNGRY=90 so 86% free counts as hungry)
+- 2026-12-13 10:44:56 ALL DONE

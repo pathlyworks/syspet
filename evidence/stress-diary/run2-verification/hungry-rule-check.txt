@@ -1,0 +1,7 @@
+SysPet senses started: one line every 1s into /tmp/hg/history.csv
+ALERT: 2026-12-13 10:44:53|WARN|hungry|the pet is hungry: only 86% disk free (limit 90%)
+2026-12-13 10:44:53 mood: start -> hungry
+epoch,time,cpu,load1,mem,disk_used,disk_free,rx_kbs,tx_kbs,temp,zombies,mood
+1797158693,2026-12-13 10:44:53,1,0.82,3,14,86,0,0,NA,8,hungry
+1797158694,2026-12-13 10:44:54,1,0.75,3,14,86,0,0,NA,0,hungry
+1797158695,2026-12-13 10:44:55,1,0.75,3,14,86,0,0,NA,0,hungry

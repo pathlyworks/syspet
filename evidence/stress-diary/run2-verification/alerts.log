@@ -1,0 +1,6 @@
+2026-12-13 10:39:35|WARN|tired|the pet is tired: CPU 65% (limit 50%), load per core 0.09 (limit 0.8)
+2026-12-13 10:39:50|WARN|worried|the brain predicts trouble in the next 30 minutes
+2026-12-13 10:41:11|WARN|tired|back to normal: tired is over
+2026-12-13 10:43:22|WARN|feverish|the pet has a fever: 1 zombie processes for 3 readings (limit 1, no temperature sensor)
+2026-12-13 10:43:57|WARN|feverish|back to normal: feverish is over
+2026-12-13 10:44:04|ALERT|guard:ports|new listening port tcp:9999

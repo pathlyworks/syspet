@@ -1,0 +1,136 @@
+brain-1      | SysPet brain started: predicting 1800s ahead every 30s
+brain-1      | brain 10:33:17: learning: 0 of 12 points collected
+collector-1  | SysPet senses started: one line every 5s into /data/history.csv
+guard-1      | SysPet guard dog started: checking every 15s
+guard-1      | guard: learned 2 listening ports as the baseline
+guard-1      | guard: baseline hashes saved for 3 files
+guard-1      | SECURITY EVENT: 2026-12-13 10:44:04|ALERT|guard:ports|new listening port tcp:9999
+brain-1      | brain 10:33:47: learning: 6 of 12 points collected
+brain-1      | brain 10:34:17: learning: 11 of 12 points collected
+brain-1      | brain 10:34:47: all good: CPU average 0% (normal here is 0 +/- 0%), predicted 0%; disk free predicted 86%
+brain-1      | brain 10:35:17: all good: CPU average 0% (normal here is 0 +/- 0%), predicted 0%; disk free predicted 86%
+brain-1      | brain 10:35:47: all good: CPU average 0% (normal here is 0 +/- 0%), predicted 0%; disk free predicted 86%
+brain-1      | brain 10:36:17: all good: CPU average 0% (normal here is 0 +/- 0%), predicted 0%; disk free predicted 86%
+brain-1      | brain 10:36:47: all good: CPU average 0% (normal here is 0 +/- 0%), predicted 0%; disk free predicted 86%
+brain-1      | brain 10:37:17: all good: CPU average 0% (normal here is 0 +/- 0%), predicted 0%; disk free predicted 86%
+collector-1  | 2026-12-13 10:33:21 mood: start -> happy
+collector-1  | 2026-12-13 10:38:19 mood: happy -> sleeping
+collector-1  | ALERT: 2026-12-13 10:39:35|WARN|tired|the pet is tired: CPU 65% (limit 50%), load per core 0.09 (limit 0.8)
+collector-1  | 2026-12-13 10:39:35 mood: sleeping -> tired
+collector-1  | ALERT: 2026-12-13 10:39:50|WARN|worried|the brain predicts trouble in the next 30 minutes
+collector-1  | ALERT: 2026-12-13 10:41:11|WARN|tired|back to normal: tired is over
+collector-1  | 2026-12-13 10:41:11 mood: tired -> worried
+collector-1  | ALERT: 2026-12-13 10:43:22|WARN|feverish|the pet has a fever: 1 zombie processes for 3 readings (limit 1, no temperature sensor)
+collector-1  | 2026-12-13 10:43:22 mood: worried -> feverish
+collector-1  | ALERT: 2026-12-13 10:43:57|WARN|feverish|back to normal: feverish is over
+collector-1  | 2026-12-13 10:43:57 mood: feverish -> worried
+collector-1  | 2026-12-13 10:44:08 mood: worried -> scared
+brain-1      | brain 10:37:47: all good: CPU average 0% (normal here is 0 +/- 0%), predicted 0%; disk free predicted 86%
+brain-1      | brain 10:38:17: all good: CPU average 0% (normal here is 0 +/- 0%), predicted 0%; disk free predicted 86%
+brain-1      | brain 10:38:47: all good: CPU average 0% (normal here is 0 +/- 0%), predicted 0%; disk free predicted 86%
+brain-1      | brain 10:39:17: all good: CPU average 0% (normal here is 0 +/- 0%), predicted 0%; disk free predicted 86%
+brain-1      | brain 10:39:47: CPU average 4% is rising 3.14%/min, in 30 min it would reach 98% (tired at 50%)
+brain-1      | brain 10:40:17: CPU average 11% is rising 8.07%/min, in 30 min it would reach 100% (tired at 50%)
+brain-1      | brain 10:40:47: CPU average 17% is rising 11.05%/min, in 30 min it would reach 100% (tired at 50%)
+brain-1      | brain 10:41:17: CPU average 20% is rising 11.19%/min, in 30 min it would reach 100% (tired at 50%)
+brain-1      | brain 10:41:47: CPU average 18% is rising 8.54%/min, in 30 min it would reach 100% (tired at 50%)
+brain-1      | brain 10:42:17: CPU average 17% is rising 6.52%/min, in 30 min it would reach 100% (tired at 50%)
+brain-1      | brain 10:42:47: CPU average 17% is rising 4.98%/min, in 30 min it would reach 100% (tired at 50%)
+brain-1      | brain 10:43:17: CPU average 16% is rising 4.01%/min, in 30 min it would reach 100% (tired at 50%)
+web-1        | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+web-1        | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+web-1        | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+web-1        | 10-listen-on-ipv6-by-default.sh: info: ipv6 not available
+web-1        | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+web-1        | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+web-1        | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+web-1        | /docker-entrypoint.sh: Configuration complete; ready for start up
+brain-1      | brain 10:43:47: CPU average 16% is rising 3.09%/min, in 30 min it would reach 100% (tired at 50%)
+brain-1      | brain 10:44:17: CPU average 16% is rising 2.16%/min, in 30 min it would reach 81% (tired at 50%)
+brain-1      | brain 10:44:47: CPU average 16% is rising 1.26%/min, in 30 min it would reach 54% (tired at 50%)
+web-1        | 2026/12/13 10:33:17 [notice] 1#1: using the "epoll" event method
+web-1        | 2026/12/13 10:33:17 [notice] 1#1: nginx/1.31.7
+web-1        | 2026/12/13 10:33:17 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+web-1        | 2026/12/13 10:33:17 [notice] 1#1: OS: Linux 6.18.44-fc-v1607
+web-1        | 2026/12/13 10:33:17 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 20000:20000
+web-1        | 2026/12/13 10:33:17 [notice] 1#1: start worker processes
+web-1        | 2026/12/13 10:33:17 [notice] 1#1: start worker process 19
+web-1        | 2026/12/13 10:33:17 [notice] 1#1: start worker process 20
+web-1        | 2026/12/13 10:33:17 [notice] 1#1: start worker process 21
+web-1        | 2026/12/13 10:33:17 [notice] 1#1: start worker process 22
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:39:27 +0000] "GET / HTTP/1.1" 200 2227 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:39:27 +0000] "GET /style.css HTTP/1.1" 200 3831 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:39:27 +0000] "GET /creature.js HTTP/1.1" 200 3302 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:39:27 +0000] "GET /app.js HTTP/1.1" 200 4200 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:39:28 +0000] "GET /data/current.json?t=1797158368002 HTTP/1.1" 200 365 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:39:28 +0000] "GET /data/alerts.json?t=1797158368040 HTTP/1.1" 200 3 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:39:28 +0000] "GET /data/prediction.json?t=1797158368043 HTTP/1.1" 200 347 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:39:28 +0000] "GET /data/guard.json?t=1797158368045 HTTP/1.1" 200 254 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:39:30 +0000] "GET /data/current.json?t=1797158370004 HTTP/1.1" 200 365 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:39:30 +0000] "GET /data/alerts.json?t=1797158370007 HTTP/1.1" 200 3 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:39:30 +0000] "GET /data/prediction.json?t=1797158370011 HTTP/1.1" 200 347 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:39:30 +0000] "GET /data/guard.json?t=1797158370013 HTTP/1.1" 200 254 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:39:31 +0000] "GET /data/current.json HTTP/1.1" 200 365 "-" "curl/8.5.0" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:40:32 +0000] "GET / HTTP/1.1" 200 2227 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:40:32 +0000] "GET /style.css HTTP/1.1" 200 3831 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:40:32 +0000] "GET /app.js HTTP/1.1" 200 4200 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:40:32 +0000] "GET /creature.js HTTP/1.1" 200 3302 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:40:32 +0000] "GET /data/current.json?t=1797158432656 HTTP/1.1" 200 364 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:40:32 +0000] "GET /data/alerts.json?t=1797158432690 HTTP/1.1" 200 274 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:40:32 +0000] "GET /data/prediction.json?t=1797158432714 HTTP/1.1" 200 342 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:40:32 +0000] "GET /data/guard.json?t=1797158432725 HTTP/1.1" 200 254 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:40:34 +0000] "GET /data/current.json?t=1797158434656 HTTP/1.1" 200 364 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:40:34 +0000] "GET /data/alerts.json?t=1797158434661 HTTP/1.1" 200 274 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:40:34 +0000] "GET /data/prediction.json?t=1797158434666 HTTP/1.1" 200 342 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:40:34 +0000] "GET /data/guard.json?t=1797158434669 HTTP/1.1" 200 254 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:40:36 +0000] "GET /data/current.json HTTP/1.1" 200 363 "-" "curl/8.5.0" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:06 +0000] "GET / HTTP/1.1" 200 2227 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:06 +0000] "GET /style.css HTTP/1.1" 200 3831 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:06 +0000] "GET /app.js HTTP/1.1" 200 4200 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:06 +0000] "GET /creature.js HTTP/1.1" 200 3302 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:06 +0000] "GET /data/current.json?t=1797158586883 HTTP/1.1" 200 364 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:06 +0000] "GET /data/alerts.json?t=1797158586913 HTTP/1.1" 200 379 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:06 +0000] "GET /data/prediction.json?t=1797158586916 HTTP/1.1" 200 343 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:06 +0000] "GET /data/guard.json?t=1797158586919 HTTP/1.1" 200 254 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:08 +0000] "GET /data/current.json?t=1797158588884 HTTP/1.1" 200 364 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:08 +0000] "GET /data/alerts.json?t=1797158588887 HTTP/1.1" 200 379 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:08 +0000] "GET /data/prediction.json?t=1797158588891 HTTP/1.1" 200 343 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:08 +0000] "GET /data/guard.json?t=1797158588894 HTTP/1.1" 200 254 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:10 +0000] "GET /data/current.json HTTP/1.1" 200 364 "-" "curl/8.5.0" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:35 +0000] "GET / HTTP/1.1" 200 2227 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:35 +0000] "GET /style.css HTTP/1.1" 200 3831 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:35 +0000] "GET /creature.js HTTP/1.1" 200 3302 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:35 +0000] "GET /app.js HTTP/1.1" 200 4200 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:35 +0000] "GET /data/current.json?t=1797158615629 HTTP/1.1" 200 365 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:35 +0000] "GET /data/alerts.json?t=1797158615634 HTTP/1.1" 200 545 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:35 +0000] "GET /data/prediction.json?t=1797158615636 HTTP/1.1" 200 343 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:35 +0000] "GET /data/guard.json?t=1797158615645 HTTP/1.1" 200 254 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:37 +0000] "GET /data/current.json?t=1797158617630 HTTP/1.1" 200 365 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:37 +0000] "GET /data/alerts.json?t=1797158617632 HTTP/1.1" 200 545 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:37 +0000] "GET /data/prediction.json?t=1797158617634 HTTP/1.1" 200 343 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:37 +0000] "GET /data/guard.json?t=1797158617637 HTTP/1.1" 200 254 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:43:38 +0000] "GET /data/current.json HTTP/1.1" 200 365 "-" "curl/8.5.0" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:26 +0000] "GET / HTTP/1.1" 200 2227 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:26 +0000] "GET /style.css HTTP/1.1" 200 3831 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:26 +0000] "GET /creature.js HTTP/1.1" 200 3302 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:26 +0000] "GET /app.js HTTP/1.1" 200 4200 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:26 +0000] "GET /data/current.json?t=1797158666323 HTTP/1.1" 200 363 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:26 +0000] "GET /data/alerts.json?t=1797158666327 HTTP/1.1" 200 621 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:26 +0000] "GET /data/prediction.json?t=1797158666330 HTTP/1.1" 200 341 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:26 +0000] "GET /data/guard.json?t=1797158666332 HTTP/1.1" 200 354 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:28 +0000] "GET /data/current.json?t=1797158668324 HTTP/1.1" 200 363 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:28 +0000] "GET /data/alerts.json?t=1797158668327 HTTP/1.1" 200 621 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:28 +0000] "GET /data/prediction.json?t=1797158668329 HTTP/1.1" 200 341 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:28 +0000] "GET /data/guard.json?t=1797158668331 HTTP/1.1" 200 354 "http://localhost:8080/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:29 +0000] "GET /data/current.json HTTP/1.1" 200 363 "-" "curl/8.5.0" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:45 +0000] "GET /report.html HTTP/1.1" 200 1663 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:45 +0000] "GET /style.css HTTP/1.1" 200 3831 "http://localhost:8080/report.html" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:45 +0000] "GET /creature.js HTTP/1.1" 200 3302 "http://localhost:8080/report.html" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:45 +0000] "GET /report.js HTTP/1.1" 200 4595 "http://localhost:8080/report.html" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:45 +0000] "GET /data/history.csv?t=1797158685036 HTTP/1.1" 200 8539 "http://localhost:8080/report.html" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:45 +0000] "GET /data/alerts.log?t=1797158685053 HTTP/1.1" 200 500 "http://localhost:8080/report.html" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:48 +0000] "GET /data/current.json HTTP/1.1" 200 363 "-" "curl/8.5.0" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:48 +0000] "GET /faces.html HTTP/1.1" 200 1129 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:48 +0000] "GET /style.css HTTP/1.1" 200 3831 "http://localhost:8080/faces.html" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:48 +0000] "GET /creature.js HTTP/1.1" 200 3302 "http://localhost:8080/faces.html" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36" "-"
+web-1        | 172.18.0.1 - - [13/Dec/2026:10:44:51 +0000] "GET /data/current.json HTTP/1.1" 200 363 "-" "curl/8.5.0" "-"

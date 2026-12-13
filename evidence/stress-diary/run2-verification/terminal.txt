@@ -1,0 +1,4 @@
+$ whoami; hostname; nproc
+root
+vm
+4
