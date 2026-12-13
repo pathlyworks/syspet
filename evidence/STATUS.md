@@ -18,10 +18,10 @@ tested, and what is still missing, checked against `Project12_SysPet.pdf`.
 | Creature with 7 drawn moods | `web/creature.js`, `faces.html` | `screenshots/faces-all-moods.png`, `run2.../07-faces.png`; all 7 drawings are 7 lines x 15 characters |
 | All 7 moods reached live | | run 2: happy, sleeping, tired, worried, feverish, scared live; hungry by rule check only |
 | Thresholds from real measurements | `syspet.conf`, DESIGN.md B | each value has its calculation from `run1.../analysis.txt`; run 2 confirmed them (6 alerts, all expected) |
-| Bug stories (3 + 3 smaller) | `evidence/bug-stories.md` | each links to the real output |
+| Bug stories (4 + 3 smaller, one from a member's own WSL laptop) | `evidence/bug-stories.md` | each links to the real output |
 | Decision log | `evidence/decisions.md` | marked as Claude's reasoning |
 | AI log | `AI_LOG.md` | lists all 3 AI sessions |
-| Git: a branch per change, merged with `--no-ff` | `git log --graph` | 15 commits on 12 branches, each merged into main; nothing committed straight to main except the first skeleton; all dates real |
+| Git: a branch per change, merged with `--no-ff` | `git log --graph` | 17 commits on 14 branches, each merged into main; nothing committed straight to main except the first skeleton; all dates real |
 
 ## 2. Not measured or not possible here (said plainly)
 

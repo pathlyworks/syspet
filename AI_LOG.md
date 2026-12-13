@@ -64,6 +64,15 @@ cannot explain in the discussion gets zero, whoever wrote it."
 - **What we kept:** TODO (team)
 - **What we changed:** TODO (team)
 
+### 4. Fixing false alarms found on a member's laptop (2026-12-13, 10:50)
+
+- **Asked (ahmed):** sent a screenshot of the first run on a member's WSL laptop with two
+  false alarms at start-up (port 8080, `ps` at 100 % CPU).
+- **What Claude produced:** `IGNORE_PORTS` and `PROC_MIN_AGE` in `guard/guard.sh` and
+  `syspet.conf`, bug story 4; tested with a real `yes` and a clean `docker compose up`.
+- **Human part:** the member ran SysPet on their own machine and found the bug.
+- **What we kept / changed:** TODO (team)
+
 ## Add your own uses below
 
 | Date | Who | Tool | What we asked | What we kept | What we changed |
