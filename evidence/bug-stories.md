@@ -49,6 +49,22 @@ as they hit problems on their machines.
   the containers are the same as in Labs 01-05. Images are bigger (about 120 MB).
   On a normal home network the Alpine version would probably have worked.
 
+## Bug 4: two false alarms at start-up on a team member's WSL laptop
+
+- **What we saw:** the first run on a member's own machine (WSL Ubuntu, `saif@DESKTOP-1539U3I`,
+  2026-12-13 12:40 local time) printed `new listening port tcp:8080` and then
+  `unknown process 'ps' (pid 3427) uses 100% CPU`, and the pet was scared for 4 minutes.
+  Proof: `bugs/bug4-wsl-startup-false-alarms.png` (screenshot from the member).
+- **What we thought:** the loopback fix from bug 2 was not working on WSL.
+- **What it really was:** two different things, both about SysPet watching itself.
+  (1) Port 8080 is our own web page. The guard saves its port baseline the first time it runs,
+  and the web container started listening a few seconds later, so 8080 looked new.
+  (2) `ps` reports %CPU as CPU time divided by the process's whole life. The `ps` command
+  had only lived a few milliseconds, all of them busy, so it showed 100 %.
+- **The fix:** `IGNORE_PORTS=tcp:8080` (our own ports) and `PROC_MIN_AGE=5`: a process must be
+  at least 5 seconds old (`ps -o etimes`) before its CPU % counts. A real `yes` that is 8 s
+  old is still reported (tested), and a server on port 9999 is still reported.
+
 ## Also found (smaller)
 
 - **`temperature NAC`:** the first fever message printed `${temp}C` even when there is
