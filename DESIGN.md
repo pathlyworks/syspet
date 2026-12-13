@@ -20,27 +20,62 @@ epoch,time,cpu,load1,mem,disk_used,disk_free,rx_kbs,tx_kbs,temp,zombies,mood
 
 ## B. Thresholds (from our stress diary)
 
-| Rule | Setting | Start value | Our measurement (TODO) |
-|---|---|---|---|
-| Tired | `CPU_TIRED` CPU % | 70 | idle CPU = ?%, `yes` x cores = ?% |
-| Tired | `LOAD_TIRED` load per core | 1.5 | |
-| Hungry | `DISK_HUNGRY` free % | 15 | free disk = ?%, after 1 GB file = ?% |
-| Feverish | `TEMP_FEVER` °C | 80 | idle temp = ?, under stress = ? |
-| Feverish (VM) | `ZOMBIE_FEVER` zombies | 3 | |
-| Sleeping | `SLEEP_CPU` % for `SLEEP_MINUTES` | 5 % for 5 min | |
-| Scared | `SCARED_MINUTES` after an event | 3 | |
+### Where the numbers come from
 
-Write one sentence per row, e.g. "our CPU idles at 8%, so tired starts at 70%".
+Only **one** machine has been measured so far: stress-diary run 1 in Claude's cloud
+sandbox, host `vm`, 4 cores, 16 GB RAM, 252 GB disk, no temperature sensor
+(`evidence/stress-diary/run1-cloud-sandbox/`). The idle baseline includes the load of
+the headless browser that took screenshots every 12-15 s, so it is a little busier
+than a truly idle machine. **No team member's own computer has been measured yet.**
+Each member should run `bash tools/stress.sh`, then `bash tools/analyze.sh` on the
+result, and the team should check these thresholds still hold on every machine.
+
+Measured (from `analysis.txt`, 5-second readings):
+
+| Phase | Readings | CPU % mean / p95 / max | Load per core mean / p95 / max | Mem % max | Disk free % mean |
+|---|---|---|---|---|---|
+| Idle (6 min) | 63 | 2.7 / 8 / 9 | 0.07 / 0.23 / 0.27 | 4 | 86.0 |
+| CPU, 4 x `yes` (2 min) | 24 | 96.8 / 100 / 100 | 0.60 / 0.91 / 0.92 | 3 | 86.0 |
+| Cool-down after CPU (2 min) | 23 | 4.0 / 9 / 29 | 0.42 / 0.71 / 0.84 | 3 | 86.0 |
+| Disk, 1 GB file (1 min) | 13 | 2.8 / 8 / 8 | 0.17 / 0.23 / 0.24 | 4 | 85.2 |
+| Memory, 8000 MB (1 min) | 13 | 4.3 / 7 / 28 | 0.11 / 0.15 / 0.17 | 53 | 86.0 |
+
+### How each threshold was calculated
+
+| Setting | Value | Calculation | Why it fits |
+|---|---|---|---|
+| `CPU_TIRED` | **50** | halfway between idle p95 (8) and CPU-stress mean (96.8) = 52.4, rounded down to 5 | Idle never passed 9 %, the cool-down never passed 29 %, so no false "tired"; full load is far above it |
+| `LOAD_TIRED` | **0.8** per core | cool-down p95 (0.71) rounded up to 0.1 | Load is a 1-minute average that keeps rising after the stress stops. 0.8 is above where the cool-down sat 95 % of the time, but sustained full load reaches it (p95 0.91) |
+| `SLEEP_CPU` | **10** | idle p95 (8) + 2 | 95 % of idle readings are under it; the longest idle run under 10 % was 63 readings (5 min 15 s) |
+| `SLEEP_MINUTES` | **5** | longest measured idle run is 5 min 15 s | 5 minutes is reachable on an idle machine; shorter would make the pet sleep during short pauses |
+| `ZOMBIE_FEVER` | **1** | sustained zombies seen while idle: 0 | 152 of 167 readings had 0 zombies; any zombie that STAYS is abnormal |
+| `ZOMBIE_SUSTAIN` | **3** readings (15 s) | longest run of readings with zombies > 0 was 1 | 5-8 short-lived zombies appeared and were gone by the next reading. 3 readings is 3 times the longest normal run |
+| `DISK_HUNGRY` | 15 % free | **not measured** | The 1 GB file moved free space by about 1 point on a 252 GB disk (86 to 85 %), so this test cannot show where trouble starts. 15 % is a policy value until a member with a smaller disk measures it |
+| `TEMP_FEVER` | 80 °C | **not measured** | The sandbox has no temperature sensor (`temp` = NA). A member on real hardware must record idle and stress temperatures |
+| `PROC_CPU_LIMIT` | 80 % | partly measured | The stress processes measured 98-100 % CPU (`yes`, and `python3` at 97.9 % while allocating), so 80 % catches a single busy process. `yes` is allowed because it is our own test tool |
+| `NET_BUSY_KBS` | 500 KB/s | **not measured** | The sandbox network stayed at 0-27 KB/s; no network test was run |
+| `SCARED_MINUTES` | 3 | design choice | Long enough to see on the page and in a screenshot after one event |
+
+Memory has no mood rule, so the memory test is shown in the numbers and report only
+(it went from 3 % to 53 %).
 
 ## C. Personality
 
-TODO: name, the way it talks (sentences in `web/creature.js`), and one habit.
-The code already shows a habit bubble when the network is above `NET_BUSY_KBS`.
+**Fuuly**, a little fava bean (ful medames) with a sprout on its head. The sprout is
+its mood antenna: it stands up when Fuuly is happy, droops when tired, wilts when
+hungry, smokes when feverish and bristles when scared. It talks about food and
+cooking ("I'm being cooked!", "my plate is empty"). Habit: it hiccups (`*hic!*`)
+when the network is busy. All drawings and sentences are in `web/creature.js`; all
+seven moods are visible at once on `faces.html`.
+
+The drawings are an AI first proposal (see AI_LOG.md). The project sheet requires
+every member to draw at least one face, and the name must be registered with the TA.
 
 ## D. Extra metric
 
 Number of zombie processes (state `Z` in `/proc/<pid>/stat`). In a VM without a
-temperature sensor, `ZOMBIE_FEVER` or more zombies makes the pet feverish instead.
+temperature sensor, `ZOMBIE_FEVER` or more zombies for `ZOMBIE_SUSTAIN` readings in a
+row make the pet feverish instead (see bug story 1 for why it must last).
 
 ## E. Report style
 
