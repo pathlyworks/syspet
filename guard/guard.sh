@@ -14,6 +14,8 @@ GUARD_INTERVAL=${GUARD_INTERVAL:-15}
 SCARED_MINUTES=${SCARED_MINUTES:-3}
 PROC_CPU_LIMIT=${PROC_CPU_LIMIT:-80}
 ALLOWED_PROCS=${ALLOWED_PROCS:-yes}
+IGNORE_PORTS=${IGNORE_PORTS:-tcp:8080}   # our own ports, e.g. the SysPet web page
+PROC_MIN_AGE=${PROC_MIN_AGE:-5}           # seconds a process must be alive before its CPU % counts
 WATCH_FILES=${WATCH_FILES:-/etc/passwd /etc/group /etc/hosts}
 AUTH_LOG=${AUTH_LOG:-/var/log/auth.log}
 ONCE=${1:-}
@@ -60,7 +62,10 @@ check_ports() {
     # proto:port for every listening socket, e.g. tcp:22
     # Ports bound only to loopback (127.x, ::1) cannot be reached from outside, and
     # programs open and close them all the time (bug story 2), so we skip them.
-    current=$(ss -Htuln 2>/dev/null | awk '$5 !~ /^(127\.|\[::1\]|::1)/ { n = split($5, a, ":"); print $1 ":" a[n] }' | sort -u)
+    # IGNORE_PORTS: SysPet's own ports. The web container may start listening after the
+    # guard has saved its baseline, so tcp:8080 looked "new" (bug story 4).
+    current=$(ss -Htuln 2>/dev/null | awk -v ign=",$IGNORE_PORTS," '$5 !~ /^(127\.|\[::1\]|::1)/ {
+        n = split($5, a, ":"); p = $1 ":" a[n]; if (index(ign, "," p ",") == 0) print p }' | sort -u)
     if [ ! -f "$STATE/ports.baseline" ]; then
         echo "$current" > "$STATE/ports.baseline"
         echo "guard: learned $(echo "$current" | grep -c .) listening ports as the baseline"
@@ -74,9 +79,12 @@ check_ports() {
 
 # ---- check 3: unknown processes using a lot of CPU ----
 check_procs() {
-    local pid pcpu comm
+    local pid age pcpu comm
     STATUS_PROCS="no unknown busy process"
-    while read -r pid pcpu comm; do
+    while read -r pid age pcpu comm; do
+        # ps measures %CPU over the process's whole life. A process that started a moment
+        # ago (like the ps command itself) can show 100 %, so skip very young ones (bug story 4).
+        [ "$age" -lt "$PROC_MIN_AGE" ] && continue
         # pcpu is a decimal; compare with awk
         awk -v p="$pcpu" -v l="$PROC_CPU_LIMIT" 'BEGIN { exit !(p >= l) }' || continue
         case ",$ALLOWED_PROCS," in *",$comm,"*) continue ;; esac
@@ -85,7 +93,7 @@ check_procs() {
         echo "$pid" >> "$STATE/procs.reported"
         event procs "unknown process '$comm' (pid $pid) uses ${pcpu}% CPU"
         STATUS_PROCS="unknown busy process: $comm"
-    done < <(ps -eo pid=,pcpu=,comm= --sort=-pcpu 2>/dev/null | head -n 5)
+    done < <(ps -eo pid=,etimes=,pcpu=,comm= --sort=-pcpu 2>/dev/null | head -n 5)
 }
 
 # ---- check 4: changed files ----
