@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SysPet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="pet-name">SysPet</h1>
+    <nav>
+      <span id="host"></span>
+      <a href="report.html">Last-hour report</a>
+      <button id="sound" type="button" title="Play a sound when the mood changes">Sound: off</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="pet card" id="pet">
+      <div class="face" id="face">(^_^)</div>
+      <div class="habit" id="habit" hidden></div>
+      <p class="mood" id="mood">waiting for the senses...</p>
+      <p class="say" id="say"></p>
+      <p class="updated" id="updated"></p>
+    </section>
+
+    <section class="card">
+      <h2>Live numbers</h2>
+      <div class="metrics">
+        <div class="metric"><span>CPU</span><b id="m-cpu">-</b><meter id="g-cpu" min="0" max="100"></meter></div>
+        <div class="metric"><span>Memory</span><b id="m-mem">-</b><meter id="g-mem" min="0" max="100"></meter></div>
+        <div class="metric"><span>Disk used</span><b id="m-disk">-</b><meter id="g-disk" min="0" max="100"></meter></div>
+        <div class="metric"><span>Load (1 min)</span><b id="m-load">-</b></div>
+        <div class="metric"><span>Network</span><b id="m-net">-</b></div>
+        <div class="metric"><span>Temperature</span><b id="m-temp">-</b></div>
+        <div class="metric"><span>Zombies</span><b id="m-zomb">-</b></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>The brain says</h2>
+      <p id="prediction">no prediction yet</p>
+    </section>
+
+    <section class="card">
+      <h2>Guard dog</h2>
+      <ul id="guard" class="plain"></ul>
+    </section>
+
+    <section class="card wide">
+      <h2>Last 5 alerts</h2>
+      <table>
+        <thead><tr><th>Time</th><th>Level</th><th>From</th><th>Message</th></tr></thead>
+        <tbody id="alerts"><tr><td colspan="4">no alerts yet</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="creature.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
