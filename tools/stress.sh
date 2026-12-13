@@ -4,6 +4,7 @@
 # Take a screenshot of the pet (and your terminal, with username and hostname)
 # while each experiment runs, and save it next to the diary file.
 # Usage: bash tools/stress.sh        (from the syspet folder, with the pet running)
+#        MEM_MB=4000 bash tools/stress.sh   (memory step without asking: hold 4000 MB)
 set -u
 OUT="evidence/stress-diary/$(whoami)-$(hostname).md"
 mkdir -p "$(dirname "$OUT")"
@@ -28,9 +29,16 @@ sleep 60; rm -f big.tmp
 note "stop: deleted big.tmp"
 
 echo -e "\n## Experiment 3: Memory" >> "$OUT"
-note "start: open many browser tabs / programs now (press Enter when done, then wait 1 minute)"
-read -r; sleep 60
-note "stop: closed them"
+if [ -n "${MEM_MB:-}" ]; then
+    # Non-interactive: hold MEM_MB megabytes of RAM for 60 s with python3.
+    note "start: python3 holds ${MEM_MB} MB of RAM for 60 s"
+    python3 -c "import time; b = bytearray(${MEM_MB} * 1024 * 1024); time.sleep(60)"
+    note "stop: python3 exited, RAM released"
+else
+    note "start: open many browser tabs / programs now (press Enter when done, then wait 1 minute)"
+    read -r; sleep 60
+    note "stop: closed them"
+fi
 
 echo -e "\nNow copy the matching lines from history.csv into this file:" >> "$OUT"
 echo "  docker compose exec collector awk -F, '\$1 >= START_EPOCH && \$1 <= END_EPOCH' /data/history.csv" >> "$OUT"
