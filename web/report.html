@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SysPet - last hour report</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Last-hour report</h1>
+    <nav>
+      <span id="range"></span>
+      <a href="index.html">Back to the pet</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card wide">
+      <h2>CPU, memory and disk over the last hour</h2>
+      <canvas id="chart" width="1100" height="280"></canvas>
+      <div class="legend">
+        <span><i style="background:#f85149"></i>CPU %</span>
+        <span><i style="background:#58a6ff"></i>Memory %</span>
+        <span><i style="background:#d29922"></i>Disk used %</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Summary</h2>
+      <table class="stats">
+        <thead><tr><th>Metric</th><th>Min</th><th>Average</th><th>Max</th></tr></thead>
+        <tbody id="stats"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Time spent in each mood</h2>
+      <table><tbody id="moods"></tbody></table>
+    </section>
+
+    <section class="card">
+      <h2>Worst moment</h2>
+      <p id="worst">-</p>
+    </section>
+
+    <section class="card wide">
+      <h2>Alerts in the last hour</h2>
+      <table>
+        <thead><tr><th>Time</th><th>Level</th><th>From</th><th>Message</th></tr></thead>
+        <tbody id="alerts"><tr><td colspan="4">none</td></tr></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="creature.js"></script>
+  <script src="report.js"></script>
+</body>
+</html>
