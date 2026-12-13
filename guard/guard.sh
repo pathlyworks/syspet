@@ -58,7 +58,9 @@ check_logins() {
 check_ports() {
     local current port
     # proto:port for every listening socket, e.g. tcp:22
-    current=$(ss -Htuln 2>/dev/null | awk '{ n = split($5, a, ":"); print $1 ":" a[n] }' | sort -u)
+    # Ports bound only to loopback (127.x, ::1) cannot be reached from outside, and
+    # programs open and close them all the time (bug story 2), so we skip them.
+    current=$(ss -Htuln 2>/dev/null | awk '$5 !~ /^(127\.|\[::1\]|::1)/ { n = split($5, a, ":"); print $1 ":" a[n] }' | sort -u)
     if [ ! -f "$STATE/ports.baseline" ]; then
         echo "$current" > "$STATE/ports.baseline"
         echo "guard: learned $(echo "$current" | grep -c .) listening ports as the baseline"
