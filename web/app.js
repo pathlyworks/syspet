@@ -39,8 +39,9 @@ function showPet(cur) {
   const mood = CREATURE.moods[cur.mood] || CREATURE.moods.happy;
   document.documentElement.style.setProperty("--mood", mood.color);
   $("pet").className = `pet card ${cur.mood}`;
-  $("face").textContent = mood.face;
-  $("mood").textContent = cur.mood;
+  // Show the full drawing when the creature has one, otherwise the one-line face.
+  $("face").textContent = mood.art ? mood.art.join("\n") : mood.face;
+  $("mood").textContent = `${cur.mood} ${mood.face}`;
   $("say").textContent = mood.say;
   $("updated").textContent = `last reading ${cur.time}`;
   $("host").textContent = cur.host;

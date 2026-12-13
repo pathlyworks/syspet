@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SysPet - all faces</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1 id="title">All faces</h1>
+    <nav><a href="index.html">Back to the pet</a></nav>
+  </header>
+  <!-- One card per mood, drawn from creature.js, so the TA can see every face at once. -->
+  <main id="gallery"></main>
+  <script src="creature.js"></script>
+  <script>
+    document.getElementById("title").textContent = `${CREATURE.name}: all seven moods`;
+    document.getElementById("gallery").innerHTML = Object.entries(CREATURE.moods).map(([name, m]) =>
+      `<section class="pet card ${name}" style="--mood:${m.color}">
+         <div class="face"></div>
+         <p class="mood">${name} ${m.face}</p>
+         <p class="say">${m.say}</p>
+       </section>`).join("");
+    document.querySelectorAll("#gallery .face").forEach((el, i) => {
+      el.textContent = Object.values(CREATURE.moods)[i].art.join("\n");
+    });
+  </script>
+</body>
+</html>
