@@ -40,10 +40,11 @@ main {
 
 .pet { text-align: center; border: 2px solid var(--mood); position: relative; }
 .face {
-  font-family: "Courier New", monospace; font-size: 4.5rem; font-weight: bold;
+  font-family: "Courier New", monospace; font-size: 1.7rem; line-height: 1.15; font-weight: bold;
+  white-space: pre; display: inline-block; text-align: left;   /* keep the ASCII drawing aligned */
   color: var(--mood); margin: 16px 0 8px; animation: breathe 3s ease-in-out infinite;
 }
-.mood { font-size: 1.3rem; font-weight: 700; text-transform: capitalize; margin: 4px 0; color: var(--mood); }
+.mood { font-size: 1.3rem; font-weight: 700; margin: 4px 0; color: var(--mood); }
 .say { font-style: italic; }
 .updated { color: var(--muted); font-size: 0.8rem; }
 .habit {
