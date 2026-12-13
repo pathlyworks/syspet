@@ -16,7 +16,11 @@ OS Lab, Project 12th (AASTMT, College of Computing and IT).
 | The brain (prediction) | `brain/` | `brain` | TODO | TODO |
 | The guard dog (security checks) | `guard/` | `guard-dog` | TODO | TODO |
 
-Creature: **TODO name** (registered with the TA on TODO date). Faces and sentences live in `web/creature.js`.
+Creature: **Fuuly**, a fava bean with a sprout (not registered with the TA yet). The
+current drawings of all seven faces were made by Claude (AI) as a first proposal, see
+`AI_LOG.md`. The sheet requires every member to draw at least one face: replace the
+`art` of your face in `web/creature.js` and put your name in the "Faces drawn" column.
+See all seven at http://localhost:8080/faces.html.
 
 ## Run it
 
@@ -91,11 +95,23 @@ DATA_DIR=/tmp/pet WATCH_FILES=/etc/hosts AUTH_LOG=/var/log/auth.log bash guard/g
 
 Bonus done: sound on mood change, the page changes with the time of day, a "habit" bubble when the network is busy, a "worst moment" in the report.
 
+## Evidence
+
+- `evidence/stress-diary/run1-cloud-sandbox/`: first real run (idle, CPU, disk, memory), raw `history.csv`, alerts, logs, screenshots, `analysis.txt`
+- `evidence/stress-diary/run2-verification/`: second run with the new thresholds, every mood checked live
+- `evidence/bug-stories.md`, `evidence/decisions.md`, `evidence/screenshots/`
+- `evidence/STATUS.md`: what is done, what was tested, and what only the team can still do
+
+Both runs were made by Claude in a cloud sandbox (host `vm`), not on a member's computer.
+
 ## Still to do by the team
 
-- [ ] Register the creature, then replace the name, faces and sentences in `web/creature.js` with your own drawings
+See `evidence/STATUS.md` for the full list. In short:
+
+- [ ] Register the creature with the TA; every member redraws at least one face
 - [ ] Fill in the owners above
-- [ ] Run `tools/stress.sh` on every member's machine and set the thresholds in `syspet.conf` from your numbers (DESIGN.md)
-- [ ] Evidence pack: stress diary with screenshots, 3 bug stories, decision log (`evidence/`)
-- [ ] Git: one branch per part, pull requests reviewed by another member, 15+ commits over 3+ weeks
-- [ ] Keep `AI_LOG.md` honest and up to date
+- [ ] Every member runs `tools/stress.sh` on their OWN machine, with screenshots showing username and hostname, then `tools/analyze.sh`; check the thresholds still hold
+- [ ] Measure the three thresholds marked "not measured" in DESIGN.md (disk, temperature, network)
+- [ ] Rewrite `evidence/decisions.md` in your own words; add your own bug stories
+- [ ] Git: push to GitHub/GitLab, share with the TA, keep working in branches with reviewed pull requests; the sheet wants 15+ commits over 3+ weeks
+- [ ] Fill in "What we kept / changed" in `AI_LOG.md`
