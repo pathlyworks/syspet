@@ -1,0 +1,62 @@
+# SysPet: four services that share one volume (pet-data).
+#   collector -> writes history.csv, current.json, alerts.log/json
+#   brain     -> reads history.csv, writes prediction.json
+#   guard     -> writes guard.json, events.log (and adds to alerts.log)
+#   web       -> nginx serving the page; reads the volume (read-only)
+# Start: docker compose up --build    then open http://localhost:8080
+
+x-hardening: &hardening          # shared settings: non-root, read-only containers
+  read_only: true                 # the container's own files cannot be changed
+  tmpfs: [/tmp]
+  cap_drop: [ALL]                 # no Linux capabilities at all
+  security_opt: ["no-new-privileges:true"]
+  env_file: syspet.conf
+  restart: unless-stopped
+
+services:
+  collector:
+    <<: *hardening
+    build: ./collector
+    network_mode: host            # so /proc/net/dev shows the host's network, not the container's
+    pid: host                     # so we can see the host's processes (zombie count)
+    environment:
+      HOST_ROOT: /host            # df measures the host's disk
+    volumes:
+      - pet-data:/data
+      - /:/host:ro                # the host's file system, read-only
+      - /etc/localtime:/etc/localtime:ro   # log times in your own time zone
+
+  brain:
+    <<: *hardening
+    build: ./brain
+    depends_on: [collector]
+    network_mode: none            # the brain only reads files, it needs no network
+    volumes:
+      - pet-data:/data
+      - /etc/localtime:/etc/localtime:ro
+
+  guard:
+    <<: *hardening
+    build: ./guard
+    depends_on: [collector]
+    network_mode: host            # ss must see the host's listening ports
+    pid: host                     # ps must see the host's processes
+    group_add: ["4"]              # group "adm" (gid 4 on Ubuntu/Kali) may read auth.log
+    volumes:
+      - pet-data:/data
+      - /var/log:/host/var/log:ro
+      - /etc:/host/etc:ro
+      - /etc/localtime:/etc/localtime:ro
+
+  web:
+    <<: *hardening
+    build: ./web
+    depends_on: [collector]
+    tmpfs: [/tmp, /var/cache/nginx]
+    ports:
+      - "8080:8080"
+    volumes:
+      - pet-data:/usr/share/nginx/html/data:ro
+
+volumes:
+  pet-data:
