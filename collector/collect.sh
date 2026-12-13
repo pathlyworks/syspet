@@ -14,6 +14,7 @@ LOAD_TIRED=${LOAD_TIRED:-1.5}
 DISK_HUNGRY=${DISK_HUNGRY:-15}
 TEMP_FEVER=${TEMP_FEVER:-80}
 ZOMBIE_FEVER=${ZOMBIE_FEVER:-3}
+ZOMBIE_SUSTAIN=${ZOMBIE_SUSTAIN:-3}   # readings in a row before zombies count (bug story 1)
 SLEEP_CPU=${SLEEP_CPU:-5}
 SLEEP_MINUTES=${SLEEP_MINUTES:-5}
 NET_BUSY_KBS=${NET_BUSY_KBS:-500}
@@ -106,6 +107,7 @@ ge() { awk -v a="$1" -v b="$2" 'BEGIN { exit !(a >= b) }'; }
 CORES=$(grep -c '^processor' /proc/cpuinfo)
 [ "$CORES" -gt 0 ] || CORES=1
 IDLE_SAMPLES=0
+ZOMBIE_RUN=0
 SLEEP_SAMPLES=$(( SLEEP_MINUTES * 60 / INTERVAL ))
 LAST_MOOD=""
 
@@ -145,7 +147,10 @@ while true; do
     if [ "$temp" != NA ]; then
         [ "$temp" -ge "$TEMP_FEVER" ] && feverish=1
     else
-        [ "$zombies" -ge "$ZOMBIE_FEVER" ] && feverish=1     # VM: extra metric instead of temperature
+        # VM: extra metric instead of temperature. A process is a zombie for a moment
+        # before its parent reaps it, so only zombies that stay ZOMBIE_SUSTAIN readings count.
+        if [ "$zombies" -ge "$ZOMBIE_FEVER" ]; then ZOMBIE_RUN=$((ZOMBIE_RUN + 1)); else ZOMBIE_RUN=0; fi
+        [ "$ZOMBIE_RUN" -ge "$ZOMBIE_SUSTAIN" ] && feverish=1
     fi
     # The guard dog and the brain write their verdicts into the shared folder.
     grep -q '"scared": *true' "$DATA_DIR/guard.json" 2>/dev/null && scared=1
@@ -156,7 +161,7 @@ while true; do
 
     check_rule tired    "$tired"    "the pet is tired: CPU ${cpu}% (limit ${CPU_TIRED}%), load per core ${load_per_core} (limit ${LOAD_TIRED})"
     check_rule hungry   "$hungry"   "the pet is hungry: only ${disk_free}% disk free (limit ${DISK_HUNGRY}%)"
-    if [ "$temp" != NA ]; then fever_msg="temperature ${temp}C (limit ${TEMP_FEVER}C)"; else fever_msg="${zombies} zombie processes (limit ${ZOMBIE_FEVER}, no temperature sensor)"; fi
+    if [ "$temp" != NA ]; then fever_msg="temperature ${temp}C (limit ${TEMP_FEVER}C)"; else fever_msg="${zombies} zombie processes for ${ZOMBIE_SUSTAIN} readings (limit ${ZOMBIE_FEVER}, no temperature sensor)"; fi
     check_rule feverish "$feverish" "the pet has a fever: $fever_msg"
     check_rule worried  "$worried"  "the brain predicts trouble in the next 30 minutes"
 
