@@ -1,0 +1,3 @@
+SysPet senses started: one line every 5s into /home/user/syspet/web/data/history.csv
+ALERT: 2026-12-14 16:16:30|WARN|hungry|the pet is hungry: only 86% disk free (limit 100%)
+2026-12-14 16:16:30 mood: start -> hungry

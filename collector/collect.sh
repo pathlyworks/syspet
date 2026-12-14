@@ -168,7 +168,7 @@ while true; do
 
     check_rule tired    "$tired"    "the pet is tired: CPU ${cpu}% (limit ${CPU_TIRED}%), load per core ${load_per_core} (limit ${LOAD_TIRED})"
     check_rule hungry   "$hungry"   "the pet is hungry: only ${disk_free}% disk free (limit ${DISK_HUNGRY}%)"
-    fever_msg="temperature ${temp}C (limit ${TEMP_FEVER}C), ${zombies} zombie processes (limit ${ZOMBIE_FEVER} for ${ZOMBIE_SUSTAIN} readings)"
+    if [ "$temp" = NA ]; then t_msg="no temperature sensor"; else t_msg="temperature ${temp}C (limit ${TEMP_FEVER}C)"; fi; fever_msg="$t_msg, ${zombies} zombie processes (limit ${ZOMBIE_FEVER} for ${ZOMBIE_SUSTAIN} readings)"
     check_rule feverish "$feverish" "the pet has a fever: $fever_msg"
     check_rule worried  "$worried"  "the brain predicts trouble in the next 30 minutes"
 
