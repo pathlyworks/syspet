@@ -19,7 +19,7 @@ OS Lab, Project 12th (AASTMT, College of Computing and IT).
 Creature: **Fuuly**, a fava bean with a sprout (not registered with the TA yet). The
 current drawings of all seven faces were made by Claude (AI) as a first proposal, see
 `AI_LOG.md`. The sheet requires every member to draw at least one face: replace the
-`art` of your face in `web/creature.js` and put your name in the "Faces drawn" column.
+`face`, `sprout` or `extra` of your mood in `web/creature.js` (or improve the SVG in `draw()`) and put your name in the "Faces drawn" column.
 See all seven at http://localhost:8080/faces.html.
 
 ## Run it

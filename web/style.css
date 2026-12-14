@@ -40,9 +40,8 @@ main {
 
 .pet { text-align: center; border: 2px solid var(--mood); position: relative; }
 .face {
-  font-family: "Courier New", monospace; font-size: 1.7rem; line-height: 1.15; font-weight: bold;
-  white-space: pre; display: inline-block; text-align: left;   /* keep the ASCII drawing aligned */
-  color: var(--mood); margin: 16px 0 8px; animation: breathe 3s ease-in-out infinite;
+  display: inline-block; line-height: 0;   /* holds Fuuly's SVG drawing */
+  margin: 8px 0 4px; animation: breathe 3s ease-in-out infinite;
 }
 .mood { font-size: 1.3rem; font-weight: 700; margin: 4px 0; color: var(--mood); }
 .say { font-style: italic; }
@@ -57,6 +56,9 @@ main {
 .pet.feverish .face { animation: shake 0.3s linear infinite; }
 .pet.scared .face   { animation: shake 0.15s linear infinite; }
 .pet.sleeping .face { animation: none; opacity: 0.6; }
+
+/* Fuuly's sprout sways gently */
+.face svg { max-width: 100%; height: auto; }
 
 @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }

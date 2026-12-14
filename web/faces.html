@@ -24,7 +24,7 @@
          <p class="say">${m.say}</p>
        </section>`).join("");
     document.querySelectorAll("#gallery .face").forEach((el, i) => {
-      el.textContent = Object.values(CREATURE.moods)[i].art.join("\n");
+      el.innerHTML = CREATURE.draw(Object.keys(CREATURE.moods)[i]);
     });
   </script>
 </body>

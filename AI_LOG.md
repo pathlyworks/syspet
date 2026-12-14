@@ -73,6 +73,16 @@ cannot explain in the discussion gets zero, whoever wrote it."
 - **Human part:** the member ran SysPet on their own machine and found the bug.
 - **What we kept / changed:** TODO (team)
 
+### 5. A better shape for Fuuly (2026-12-14, 15:37)
+
+- **Asked (ahmed):** "make me a better shape", with a screenshot of the scared face.
+- **What Claude produced:** Fuuly is now drawn in SVG by `CREATURE.draw()` in `web/creature.js`:
+  a kidney-bean body with feet, a shine, a sprout whose leaves change with the mood, and a
+  sign per mood (sweat, steam, !, ?, z Z). The ASCII face (`(^_^)` etc.) stays, written on
+  its belly, as the sheet asks. `app.js` and `faces.html` call `draw()`; `style.css` sizes it.
+  Checked with screenshots of `faces.html` and `index.html`: no JS errors.
+- **What we kept / changed:** TODO (team)
+
 ## Add your own uses below
 
 | Date | Who | Tool | What we asked | What we kept | What we changed |

@@ -39,8 +39,8 @@ function showPet(cur) {
   const mood = CREATURE.moods[cur.mood] || CREATURE.moods.happy;
   document.documentElement.style.setProperty("--mood", mood.color);
   $("pet").className = `pet card ${cur.mood}`;
-  // Show the full drawing when the creature has one, otherwise the one-line face.
-  $("face").textContent = mood.art ? mood.art.join("\n") : mood.face;
+  // Draw Fuuly (SVG from creature.js) in the current mood; unknown mood -> happy.
+  $("face").innerHTML = CREATURE.draw(CREATURE.moods[cur.mood] ? cur.mood : "happy");
   $("mood").textContent = `${cur.mood} ${mood.face}`;
   $("say").textContent = mood.say;
   $("updated").textContent = `last reading ${cur.time}`;
