@@ -18,7 +18,7 @@ tested, and what is still missing, checked against `Project12_SysPet.pdf`.
 | Creature with 7 drawn moods | `web/creature.js`, `faces.html` | `screenshots/faces-all-moods.png`, `run2.../07-faces.png`; redrawn as SVG on 14 Dec, all 7 checked by screenshot |
 | All 7 moods reached live | | run 2: happy, sleeping, tired, worried, feverish, scared live; hungry by rule check only |
 | Thresholds from real measurements | `syspet.conf`, DESIGN.md B | each value has its calculation from `run1.../analysis.txt`; run 2 confirmed them (6 alerts, all expected) |
-| Bug stories (4 + 3 smaller, one from a member's own WSL laptop) | `evidence/bug-stories.md` | each links to the real output |
+| Bug stories (5 + 3 smaller, two from a member's own WSL laptop) | `evidence/bug-stories.md` | each links to the real output |
 | Decision log | `evidence/decisions.md` | marked as Claude's reasoning |
 | AI log | `AI_LOG.md` | lists all 3 AI sessions |
 | Git: a branch per change, merged with `--no-ff` | `git log --graph` | 17 commits on 14 branches, each merged into main; nothing committed straight to main except the first skeleton; all dates real |
@@ -40,7 +40,7 @@ tested, and what is still missing, checked against `Project12_SysPet.pdf`.
 
 ## 3. What only the team can do (graded as your own work)
 
-1. **Creature (creativity mark):** register "Fuuly" with the TA, or pick another name. Every
+1. **Creature (creativity mark):** register "Dubdub" with the TA, or pick another name. Every
    member must draw at least one of the 7 faces. The current drawings are AI-made; the README
    table must say who drew which.
 2. **Owners:** fill in the README table (who owns senses, face, brain, guard dog).

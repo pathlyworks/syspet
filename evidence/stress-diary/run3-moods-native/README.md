@@ -18,4 +18,4 @@ come from the script's sleeps and from the alerts in `collector.log` and `guard.
 | 16:14:08 | server stopped | still scared (3 min) |
 | 16:14:43 | port 9999 opened again | reported again at 16:14:53 |
 
-Hungry and sleeping were tested in a second run, see `hungry-and-sleeping.log`.
+Hungry and sleeping were tested in a second run (`test-script-2.sh`, log `hungry-and-sleeping.log`): hungry at 16:16:30 with `DISK_HUNGRY=100` (then set back to 15), sleeping at 16:21:45 after 5 idle minutes.

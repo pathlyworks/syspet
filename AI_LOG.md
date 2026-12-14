@@ -4,7 +4,7 @@ The project sheet says: "Record each use in AI_LOG.md: what you asked, what you 
 what you changed. Honest use that you can explain is not penalized. Code that you
 cannot explain in the discussion gets zero, whoever wrote it."
 
-## Summary, as of 2026-12-13
+## Summary, as of 2026-12-14
 
 - **Tool:** Claude, model Claude Opus 5.5 (`claude-opus-5-5`, Anthropic), used through a
   Claude project with a cloud sandbox (Linux, Docker) and a browser.
@@ -81,6 +81,33 @@ cannot explain in the discussion gets zero, whoever wrote it."
   sign per mood (sweat, steam, !, ?, z Z). The ASCII face (`(^_^)` etc.) stays, written on
   its belly, as the sheet asks. `app.js` and `faces.html` call `draw()`; `style.css` sizes it.
   Checked with screenshots of `faces.html` and `index.html`: no JS errors.
+- **What we kept / changed:** TODO (team)
+
+### 6. A bigger, responsive layout (2026-12-14, 15:41)
+
+- **Asked (ahmed):** "much better scale for the whole interface".
+- **What Claude produced:** a two-column dashboard in `web/style.css` and `index.html` that
+  scales with the screen (checked at 1600, 1000 and 400 px wide, no JS errors).
+- **What we kept / changed:** TODO (team)
+
+### 7. Every mood reachable, Dubdub the bear, running without Docker (2026-12-14, 16:02)
+
+- **Asked (ahmed):** "this one is not working well do all the nessery change to make it fully
+  work and change the interface shape to like a bear", and "do the project with out doucer".
+  The member had seen on WSL that worried never showed (bug story 5).
+- **What Claude produced:**
+  - `collector/collect.sh`: tired needs a busy CPU, worried is held 3 min
+    (`WORRIED_HOLD_MINUTES`), fever from zombies on every machine.
+  - `brain/brain.sh`: no worry while the last minute's CPU is under `CPU_TIRED`/2. Claude
+    found this false worry itself while testing (a 7 % blip at idle).
+  - `guard/guard.sh`: a port that closes and opens again is reported again.
+  - `web/creature.js`: Dubdub the bear replaces Fuuly the bean (ears, arms, same ASCII faces).
+  - `syspet.sh`: start / stop / status / logs / reset without Docker.
+  - Real tests: `evidence/stress-diary/run3-moods-native` (all seven moods without Docker);
+    bug story 5; README, DESIGN and the Word doc. ahmed asked to skip a Docker re-test, so
+    these changes were NOT re-tested in Docker (the scripts are the same in both ways).
+- **Claude's note to the team:** the sheet's minimum version requires `docker compose up`
+  with at least 3 services, so the no-Docker way is an extra; keep Docker for the demo.
 - **What we kept / changed:** TODO (team)
 
 ## Add your own uses below
