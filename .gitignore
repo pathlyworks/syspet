@@ -1,2 +1,6 @@
 big.tmp
 *.tmp
+run/
+web/data/*
+!web/data/.gitkeep
+demo/site/
