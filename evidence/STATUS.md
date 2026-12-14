@@ -15,7 +15,7 @@ tested, and what is still missing, checked against `Project12_SysPet.pdf`.
 | HTML report of the last hour with a chart and tables | `web/report.html`, `report.js` | `run1.../07-last-hour-report.png`, `run2.../06-report.png` |
 | `docker compose up` with 4 services | `docker-compose.yml` | built from scratch and started 3 times in the sandbox (Ubuntu 24.04 images) |
 | Non-root, read-only containers | `docker-compose.yml`, Dockerfiles | uid 1000 / 101, `read_only`, `cap_drop: ALL`, `no-new-privileges` |
-| Creature with 7 drawn moods | `web/creature.js`, `faces.html` | `screenshots/faces-all-moods.png`, `run2.../07-faces.png`; all 7 drawings are 7 lines x 15 characters |
+| Creature with 7 drawn moods | `web/creature.js`, `faces.html` | `screenshots/faces-all-moods.png`, `run2.../07-faces.png`; redrawn as SVG on 14 Dec, all 7 checked by screenshot |
 | All 7 moods reached live | | run 2: happy, sleeping, tired, worried, feverish, scared live; hungry by rule check only |
 | Thresholds from real measurements | `syspet.conf`, DESIGN.md B | each value has its calculation from `run1.../analysis.txt`; run 2 confirmed them (6 alerts, all expected) |
 | Bug stories (4 + 3 smaller, one from a member's own WSL laptop) | `evidence/bug-stories.md` | each links to the real output |
