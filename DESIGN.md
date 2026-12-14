@@ -45,7 +45,7 @@ Measured (from `analysis.txt`, 5-second readings):
 | Setting | Value | Calculation | Why it fits |
 |---|---|---|---|
 | `CPU_TIRED` | **50** | halfway between idle p95 (8) and CPU-stress mean (96.8) = 52.4, rounded down to 5 | Idle never passed 9 %, the cool-down never passed 29 %, so no false "tired"; full load is far above it |
-| `LOAD_TIRED` | **0.8** per core | cool-down p95 (0.71) rounded up to 0.1 | Load is a 1-minute average that keeps rising after the stress stops. 0.8 is above where the cool-down sat 95 % of the time, but sustained full load reaches it (p95 0.91) |
+| `LOAD_TIRED` | **0.8** per core | cool-down p95 (0.71) rounded up to 0.1 | Load is a 1-minute average that keeps rising after the stress stops. 0.8 is above where the cool-down sat 95 % of the time, but sustained full load reaches it (p95 0.91). Since 14 Dec the load only counts while the CPU is also at least `CPU_TIRED`/2 busy: on a member's WSL laptop the load (5.38 on 4 cores) kept the pet tired after `killall yes` (bug story 5) |
 | `SLEEP_CPU` | **10** | idle p95 (8) + 2 | 95 % of idle readings are under it; the longest idle run under 10 % was 63 readings (5 min 15 s) |
 | `SLEEP_MINUTES` | **5** | longest measured idle run is 5 min 15 s | 5 minutes is reachable on an idle machine; shorter would make the pet sleep during short pauses |
 | `ZOMBIE_FEVER` | **1** | sustained zombies seen while idle: 0 | 152 of 167 readings had 0 zombies; any zombie that STAYS is abnormal |
@@ -54,6 +54,7 @@ Measured (from `analysis.txt`, 5-second readings):
 | `TEMP_FEVER` | 80 °C | **not measured** | The sandbox has no temperature sensor (`temp` = NA). A member on real hardware must record idle and stress temperatures |
 | `PROC_CPU_LIMIT` | 80 % | partly measured | The stress processes measured 98-100 % CPU (`yes`, and `python3` at 97.9 % while allocating), so 80 % catches a single busy process. `yes` is allowed because it is our own test tool |
 | `NET_BUSY_KBS` | 500 KB/s | **not measured** | The sandbox network stayed at 0-27 KB/s; no network test was run |
+| `WORRIED_HOLD_MINUTES` | 3 | design choice, same as `SCARED_MINUTES` | Worried has a lower priority than tired, so while the load runs it is hidden. Holding it 3 min after the brain's last warning makes it visible once the load stops (bug story 5) |
 | `SCARED_MINUTES` | 3 | design choice | Long enough to see on the page and in a screenshot after one event |
 
 Memory has no mood rule, so the memory test is shown in the numbers and report only
@@ -61,21 +62,23 @@ Memory has no mood rule, so the memory test is shown in the numbers and report o
 
 ## C. Personality
 
-**Fuuly**, a little fava bean (ful medames) with a sprout on its head. The sprout is
-its mood antenna: it stands up when Fuuly is happy, droops when tired, wilts when
-hungry, smokes when feverish and bristles when scared. It talks about food and
-cooking ("I'm being cooked!", "my plate is empty"). Habit: it hiccups (`*hic!*`)
-when the network is busy. All drawings and sentences are in `web/creature.js`; all
-seven moods are visible at once on `faces.html`.
+**Dubdub**, a little bear cub. Its ears and arms are its body language: ears up and
+paws down when happy, ears drooping and sweating when tired, paws on its grumbling
+tummy when hungry, steaming when feverish, ears flat and hands in the air when
+scared, scratching its head when worried and hugging its tummy while hibernating.
+It talks about honey, its cave and hibernation ("my honey pot is empty"). Habit: it
+hiccups (`*hic!*`) when the network is busy. All drawings and sentences are in
+`web/creature.js`; all seven moods are visible at once on `faces.html`.
 
 The drawings are an AI first proposal (see AI_LOG.md). The project sheet requires
 every member to draw at least one face, and the name must be registered with the TA.
 
 ## D. Extra metric
 
-Number of zombie processes (state `Z` in `/proc/<pid>/stat`). In a VM without a
-temperature sensor, `ZOMBIE_FEVER` or more zombies for `ZOMBIE_SUSTAIN` readings in a
-row make the pet feverish instead (see bug story 1 for why it must last).
+Number of zombie processes (state `Z` in `/proc/<pid>/stat`). `ZOMBIE_FEVER` or more
+zombies for `ZOMBIE_SUSTAIN` readings in a row make the pet feverish, with or without a
+temperature sensor (see bug story 1 for why it must last). A temperature at or above
+`TEMP_FEVER` also makes it feverish where a sensor exists.
 
 ## E. Report style
 

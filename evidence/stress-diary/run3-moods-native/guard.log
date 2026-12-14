@@ -1,0 +1,5 @@
+SysPet guard dog started: checking every 15s
+guard: learned 2 listening ports as the baseline
+guard: baseline hashes saved for 3 files
+SECURITY EVENT: 2026-12-14 16:13:38|ALERT|guard:ports|new listening port tcp:9999
+SECURITY EVENT: 2026-12-14 16:14:53|ALERT|guard:ports|new listening port tcp:9999

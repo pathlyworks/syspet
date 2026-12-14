@@ -1,0 +1,13 @@
+SysPet senses started: one line every 5s into /home/user/syspet/web/data/history.csv
+2026-12-14 16:08:10 mood: start -> happy
+ALERT: 2026-12-14 16:09:21|WARN|tired|the pet is tired: CPU 73% (limit 50%), load per core 0.09 (limit 0.8)
+2026-12-14 16:09:21 mood: happy -> tired
+ALERT: 2026-12-14 16:10:07|WARN|worried|the brain predicts trouble in the next 30 minutes
+ALERT: 2026-12-14 16:11:03|WARN|tired|back to normal: tired is over
+2026-12-14 16:11:03 mood: tired -> worried
+ALERT: 2026-12-14 16:12:49|WARN|feverish|the pet has a fever: temperature NAC (limit 80C), 1 zombie processes (limit 1 for 3 readings)
+2026-12-14 16:12:49 mood: worried -> feverish
+ALERT: 2026-12-14 16:13:29|WARN|feverish|back to normal: feverish is over
+2026-12-14 16:13:29 mood: feverish -> worried
+2026-12-14 16:13:39 mood: worried -> scared
+ALERT: 2026-12-14 16:15:05|WARN|worried|back to normal: worried is over

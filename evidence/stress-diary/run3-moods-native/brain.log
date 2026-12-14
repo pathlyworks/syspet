@@ -1,0 +1,16 @@
+SysPet brain started: predicting 1800s ahead every 30s
+brain 16:08:06: learning: 0 of 12 points collected
+brain 16:08:36: learning: 6 of 12 points collected
+brain 16:09:06: all good: CPU average 0% (normal here is 0 +/- 0%), predicted 0%; disk free predicted 86%
+brain 16:09:36: all good: CPU average 16% (normal here is 16 +/- 35%), predicted 100%; disk free predicted 86%
+brain 16:10:06: CPU average 38% (last minute 73%) is rising 72.08%/min, in 30 min it would reach 100% (tired at 50%)
+brain 16:10:36: CPU average 51% (last minute 100%) is rising 60.76%/min, in 30 min it would reach 100% (tired at 50%)
+brain 16:11:06: CPU average 56% (last minute 90%) is rising 42.18%/min, in 30 min it would reach 100% (tired at 50%)
+brain 16:11:36: CPU average 48% (last minute 40%) is rising 14.24%/min, in 30 min it would reach 100% (tired at 50%)
+brain 16:12:06: all good: CPU average 42% (normal here is 42 +/- 48%), predicted 84%; disk free predicted 86%
+brain 16:12:36: all good: CPU average 37% (normal here is 37 +/- 48%), predicted 0%; disk free predicted 86%
+brain 16:13:06: all good: CPU average 33% (normal here is 33 +/- 46%), predicted 0%; disk free predicted 86%
+brain 16:13:37: all good: CPU average 30% (normal here is 30 +/- 45%), predicted 0%; disk free predicted 86%
+brain 16:14:07: all good: CPU average 28% (normal here is 28 +/- 44%), predicted 0%; disk free predicted 86%
+brain 16:14:37: all good: CPU average 25% (normal here is 26 +/- 43%), predicted 0%; disk free predicted 86%
+brain 16:15:07: all good: CPU average 24% (normal here is 24 +/- 42%), predicted 0%; disk free predicted 86%

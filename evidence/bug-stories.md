@@ -65,6 +65,29 @@ as they hit problems on their machines.
   at least 5 seconds old (`ps -o etimes`) before its CPU % counts. A real `yes` that is 8 s
   old is still reported (tested), and a server on port 9999 is still reported.
 
+## Bug 5: "worried" never showed on a member's WSL laptop
+
+- **What we saw (member, WSL Ubuntu, 4 cores, 2026-12-14):** with `yes` running the brain
+  predicted trouble, but the pet stayed tired. After `killall yes` it STAYED tired, because the
+  1-minute load (5.38 on 4 cores) was still above `LOAD_TIRED`, and when the load finally fell
+  the brain had calmed down too. Worried was never on screen.
+- **What we thought:** the brain was broken.
+- **What it really was:** three things. (1) Worried has a lower priority than tired, so it is
+  hidden while the CPU works. (2) The load average is a slow 1-minute average: it kept the pet
+  "tired" for about a minute after the work stopped. (3) The brain's warning only lasted until
+  its next prediction, so there was no moment where worried could win.
+  While testing the fix we found a fourth (Claude, cloud sandbox, 16:07): on an idle machine a
+  single 7 % blip made the brain predict "1 % rising to 94 % in 30 min", a false worry.
+- **The fix:** tired now needs the CPU to be busy (load only counts while the CPU is at least
+  half of `CPU_TIRED`); the collector stays worried `WORRIED_HOLD_MINUTES=3` after the brain's
+  last warning; the brain only worries when the last minute's CPU average is at least half of
+  `CPU_TIRED`. Also: fever now uses zombies on every machine (WSL has no sensor that works the
+  same everywhere), and a port that closes and opens again is reported again.
+- **Proof:** `stress-diary/run3-moods-native/mood-every-5s.log`: tired at 16:09:21 (`yes` on
+  all cores), the brain worried at 16:10:08, `killall yes` at 16:10:58, worried on screen at
+  16:11:03 until 16:12:49; feverish at 16:12:49 (zombie); scared at 16:13:39; the same port
+  9999 reported again at 16:14:53.
+
 ## Also found (smaller)
 
 - **`temperature NAC`:** the first fever message printed `${temp}C` even when there is

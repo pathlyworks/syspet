@@ -61,10 +61,15 @@ predict() {
         pc = clamp(mc + slope_c * ahead)
         pd = clamp(md + slope_d * ahead)
 
+        # Average of the most recent minute (BRAIN_MIN_POINTS readings). A trend from a near
+        # idle machine is noise: one 7% blip made a 1% average "rise to 94%" (bug story 5).
+        # So the CPU must already be at least half way to tired before the brain worries.
+        for (i = n - min + 1; i <= n; i++) rc += c[i]
+        recent = rc / min
         worried = "false"; reason = ""
-        if (pc >= cpu_tired) {
+        if (pc >= cpu_tired && recent >= cpu_tired / 2) {
             worried = "true"
-            reason = sprintf("CPU average %.0f%% is rising %.2f%%/min, in 30 min it would reach %.0f%% (tired at %d%%)", mc, slope_c * 60, pc, cpu_tired)
+            reason = sprintf("CPU average %.0f%% (last minute %.0f%%) is rising %.2f%%/min, in 30 min it would reach %.0f%% (tired at %d%%)", mc, recent, slope_c * 60, pc, cpu_tired)
         }
         if (pd <= disk_hungry) {
             worried = "true"

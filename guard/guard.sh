@@ -70,10 +70,13 @@ check_ports() {
         echo "$current" > "$STATE/ports.baseline"
         echo "guard: learned $(echo "$current" | grep -c .) listening ports as the baseline"
     fi
-    for port in $(comm -13 "$STATE/ports.baseline" <(echo "$current")); do
+    # New = not in the baseline AND not already open at the last check. So a port that
+    # closes and opens again is reported again (the scared demo works every time).
+    touch "$STATE/ports.last"
+    for port in $(comm -13 "$STATE/ports.baseline" <(echo "$current") | comm -13 "$STATE/ports.last" -); do
         event ports "new listening port $port"
-        echo "$port" >> "$STATE/ports.baseline"; sort -u -o "$STATE/ports.baseline" "$STATE/ports.baseline"
     done
+    echo "$current" > "$STATE/ports.last"
     STATUS_PORTS="$(echo "$current" | grep -c .) listening ports"
 }
 
