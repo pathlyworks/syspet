@@ -16,34 +16,56 @@ OS Lab, Project 12th (AASTMT, College of Computing and IT).
 | The brain (prediction) | `brain/` | `brain` | TODO | TODO |
 | The guard dog (security checks) | `guard/` | `guard-dog` | TODO | TODO |
 
-Creature: **Fuuly**, a fava bean with a sprout (not registered with the TA yet). The
+Creature: **Dubdub**, a little bear cub (not registered with the TA yet). The
 current drawings of all seven faces were made by Claude (AI) as a first proposal, see
 `AI_LOG.md`. The sheet requires every member to draw at least one face: replace the
-`face`, `sprout` or `extra` of your mood in `web/creature.js` (or improve the SVG in `draw()`) and put your name in the "Faces drawn" column.
+`face`, `ears`, `arms` or `extra` of your mood in `web/creature.js` (or improve the SVG in `draw()`) and put your name in the "Faces drawn" column.
 See all seven at http://localhost:8080/faces.html.
 
 ## Run it
 
-You need Docker with Compose, on Ubuntu, Kali, WSL or a VM.
+Run every command in an **Ubuntu (WSL) terminal**, not in Windows Command Prompt.
+
+### Option A: with Docker (what the project sheet asks for in the demo)
 
 ```bash
-docker compose up --build
+docker compose up --build        # start; leave this terminal open
 ```
 
 Then open http://localhost:8080. The last-hour report is at http://localhost:8080/report.html.
+Stop with Ctrl+C, then `docker compose down` (add `-v` to delete the history too).
+Watch the screen alerts: `docker compose logs -f`.
 
-Make the pet change mood (demo):
+### Option B: without Docker
+
+Needs only bash, awk, ps, ss and python3 (`sudo apt install -y gawk procps iproute2 python3`).
 
 ```bash
-for i in $(seq $(nproc)); do yes > /dev/null & done   # pet gets tired within ~10 s
-killall yes                                          # back to happy
-python3 -m http.server 9999                          # new listening port: the pet gets scared
+./syspet.sh start     # starts collector, brain, guard dog and the web page on :8080
+./syspet.sh logs      # the screen alerts (Ctrl+C leaves the logs, SysPet keeps running)
+./syspet.sh status    # what is running
+./syspet.sh stop      # stop everything
+./syspet.sh reset     # stop and delete the history, alerts and baselines
 ```
 
-Stop with `docker compose down` (add `-v` to delete the history too).
+The same scripts and `syspet.conf` are used. Data goes to `web/data/`.
+The project sheet still requires `docker compose up` to work for the demo, so keep Option A ready.
 
-Watch the screen alerts: `docker compose logs -f`. Read the files directly:
-`docker compose exec collector tail /data/history.csv /data/alerts.log`.
+### Make the pet change mood (demo)
+
+Open a **second** Ubuntu terminal. Wait 1 minute after starting so the brain has learned.
+
+| Mood | Do this | Seen after | Back to happy |
+|---|---|---|---|
+| tired | `for i in $(seq $(nproc)); do yes > /dev/null & done` | ~10 s | `killall yes` |
+| worried | keep the `yes` load for 1-2 min, then `killall yes` | right after the kill | by itself after 3 min (`WORRIED_HOLD_MINUTES`) |
+| feverish | `bash -c 'sleep 1 & exec sleep 60' &` (makes a zombie for 60 s) | ~15 s | by itself after 60 s |
+| scared | `python3 -m http.server 9999` | up to 15 s | Ctrl+C, then by itself after 3 min (`SCARED_MINUTES`) |
+| hungry | `sed -i 's/^DISK_HUNGRY=.*/DISK_HUNGRY=100/' syspet.conf`, then restart (A: `docker compose up -d --force-recreate collector`, B: `./syspet.sh stop; ./syspet.sh start`) | ~5 s | set it back to 15 and restart the same way |
+| sleeping | do nothing for 5 minutes | 5 min | any work |
+
+Priority when two moods are true: scared > feverish > hungry > tired > worried > sleeping > happy.
+That is why worried only shows once the CPU calms down: while `yes` runs, tired wins.
 
 ## How it fits together
 
