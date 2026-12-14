@@ -21,7 +21,7 @@ tested, and what is still missing, checked against `Project12_SysPet.pdf`.
 | Bug stories (5 + 3 smaller, two from a member's own WSL laptop) | `evidence/bug-stories.md` | each links to the real output |
 | Decision log | `evidence/decisions.md` | marked as Claude's reasoning |
 | AI log | `AI_LOG.md` | lists all 3 AI sessions |
-| Git: a branch per change, merged with `--no-ff` | `git log --graph` | 17 commits on 14 branches, each merged into main; nothing committed straight to main except the first skeleton; all dates real |
+| Git: a branch per change, merged with `--no-ff` | `git log --graph` | 24 commits (plus merges) on 20 branches, each merged into main; nothing committed straight to main except the first skeleton; all dates real |
 
 ## 2. Not measured or not possible here (said plainly)
 
